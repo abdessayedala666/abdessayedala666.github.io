@@ -12,6 +12,7 @@ const SELECTOR = [
   '.toolkit__group',
   '.credentials',
   '.contact',
+  '.languages-list',
 ].join(',')
 
 /**

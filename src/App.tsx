@@ -3,6 +3,7 @@ import { ui } from './content/ui'
 import { Contact } from './components/Contact'
 import { Education } from './components/Education'
 import { Experience } from './components/Experience'
+import { Languages } from './components/Languages'
 import { Masthead } from './components/Masthead'
 import { NotFound } from './components/NotFound'
 import { Projects } from './components/Projects'
@@ -36,6 +37,7 @@ function Home() {
         <Projects />
         <Toolkit />
         <Contact />
+        <Languages />
       </main>
     </>
   )

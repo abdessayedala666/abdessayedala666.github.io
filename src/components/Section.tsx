@@ -7,13 +7,11 @@ interface Props {
   id: SectionId
   /** Short figure shown at the right of the header, e.g. "2 entries". */
   meta?: ReactNode
-  /** Extra content under the section label, in the margin column. */
-  margin?: ReactNode
   children: ReactNode
 }
 
 /** A numbered section: hairline, margin label, serif title, then content rows. */
-export function Section({ id, meta, margin, children }: Props) {
+export function Section({ id, meta, children }: Props) {
   const t = useT()
   const s = sections.find((x) => x.id === id)!
   const headingId = `${id}-title`
@@ -24,7 +22,6 @@ export function Section({ id, meta, margin, children }: Props) {
         <div className="m section__label">
           <span className="section__num">{s.number}</span>
           <span className="label">{t(s.kicker)}</span>
-          {margin}
         </div>
         <div className="c">
           <h2 className="section__title" id={headingId}>

@@ -46,7 +46,7 @@ export function Toolkit() {
   })
 
   const key = (
-    <ul className="toolkit__key" aria-label={t(ui.key)}>
+    <ul className="toolkit__key" aria-labelledby="toolkit-key">
       {entries.map((e) => (
         <li key={e.id}>
           <a href={`#${e.anchor}`} className={focus === e.id ? 'is-active' : undefined} {...highlight(e.id)}>
@@ -59,8 +59,14 @@ export function Toolkit() {
   )
 
   return (
-    <Section id="toolkit" meta={`${pad2(total)} ${t(ui.toolsCount)}`} margin={key}>
+    <Section id="toolkit" meta={`${pad2(total)} ${t(ui.toolsCount)}`}>
       <div className="row toolkit">
+        <div className="m toolkit__aside">
+          <p className="label" id="toolkit-key">
+            {t(ui.key)}
+          </p>
+          {key}
+        </div>
         <div className={`w toolkit__groups${focus ? ' has-focus' : ''}`}>
           {profile.skills.map((group, gi) => (
             <section className="toolkit__group" key={gi} aria-labelledby={`tk-${gi}`}>

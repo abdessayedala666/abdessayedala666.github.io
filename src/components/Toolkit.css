@@ -90,11 +90,17 @@
   text-decoration-color: var(--accent);
 }
 
-/* The key, in the section margin. */
+/* The key, in the margin beside the groups; it stays in view while the list scrolls. */
+.toolkit__aside {
+  position: sticky;
+  top: calc(var(--head-h) + 1.5rem);
+  padding-top: 0.15rem;
+}
+
 .toolkit__key {
   display: grid;
   gap: 0.15rem;
-  margin-top: 1.5rem;
+  margin-top: 0.6rem;
 }
 
 .toolkit__key a {
@@ -132,11 +138,14 @@
 }
 
 @media (max-width: 47.99rem) {
+  .toolkit__aside {
+    position: static;
+    margin-bottom: 1.75rem;
+  }
+
   .toolkit__key {
-    flex-basis: 100%;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.1rem 1rem;
-    margin-top: 0.75rem;
   }
 
   .toolkit__key a {

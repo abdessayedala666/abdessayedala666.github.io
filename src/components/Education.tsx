@@ -1,31 +1,10 @@
 import { profile } from '../content/profile'
 import { ui } from '../content/ui'
-import type { Language } from '../content/types'
 import { buildDate, isFuture } from '../lib/dates'
 import { pad2 } from '../lib/format'
 import { useT } from '../lib/i18n'
 import { Section } from './Section'
 import './Education.css'
-
-const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const
-
-/** Six cells, filled up to the CEFR level — the text label carries the meaning. */
-function LevelMeter({ lang }: { lang: Language }) {
-  const t = useT()
-  const filled = lang.level === 'native' ? CEFR.length : CEFR.indexOf(lang.level) + 1
-  return (
-    <span className="level">
-      <span className="level__cells" aria-hidden="true">
-        {CEFR.map((c, i) => (
-          <span key={c} className={i < filled ? 'is-on' : undefined} />
-        ))}
-      </span>
-      <span className="level__text mono">
-        {lang.level === 'native' ? t(ui.education.native) : `${t(ui.education.cefr)} ${lang.level}`}
-      </span>
-    </span>
-  )
-}
 
 export function Education() {
   const t = useT()
@@ -71,17 +50,6 @@ export function Education() {
                 <span className="credentials__name">{c.name}</span>
                 <span className="credentials__value mono">{t(c.value)}</span>
                 <span className="credentials__note muted">{t(c.note)}</span>
-              </li>
-            ))}
-          </ul>
-
-          <h3 className="label credentials__sub">{t(ui.education.languages)}</h3>
-          <ul className="languages">
-            {profile.languages.map((l) => (
-              <li key={l.code}>
-                <span className="languages__name">{t(l.name)}</span>
-                <LevelMeter lang={l} />
-                {l.note && <span className="languages__note mono small muted">{t(l.note)}</span>}
               </li>
             ))}
           </ul>

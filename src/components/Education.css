@@ -28,7 +28,7 @@
   color: var(--ink);
 }
 
-/* Credentials and languages */
+/* Credentials */
 .credentials {
   padding-top: 2rem;
   border-top: 1px solid var(--rule);
@@ -38,14 +38,12 @@
   padding-top: 0.3rem;
 }
 
-.credentials__list,
-.languages {
+.credentials__list {
   max-width: 38rem;
   border-top: 1px solid var(--ink);
 }
 
-.credentials__list li,
-.languages li {
+.credentials__list li {
   display: grid;
   grid-template-columns: 9rem auto minmax(0, 1fr);
   align-items: baseline;
@@ -54,8 +52,7 @@
   border-bottom: 1px solid var(--rule);
 }
 
-.credentials__name,
-.languages__name {
+.credentials__name {
   font-size: 1.0625rem;
   color: var(--ink);
 }
@@ -70,47 +67,13 @@
   font-style: italic;
 }
 
-.credentials__sub {
-  margin-top: 2.25rem;
-  margin-bottom: 0.6rem;
-}
-
-.level {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.level__cells {
-  display: inline-flex;
-  gap: 3px;
-}
-
-.level__cells > span {
-  width: 0.625rem;
-  height: 0.625rem;
-  border: 1px solid var(--faint);
-}
-
-.level__cells > span.is-on {
-  border-color: var(--ink);
-  background: var(--ink);
-}
-
-.level__text {
-  font-size: 0.75rem;
-  color: var(--ink-2);
-}
-
 @media (max-width: 47.99rem) {
-  .credentials__list li,
-  .languages li {
+  .credentials__list li {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.25rem 1rem;
   }
 
-  .credentials__note,
-  .languages__note {
+  .credentials__note {
     grid-column: 1 / -1;
   }
 }

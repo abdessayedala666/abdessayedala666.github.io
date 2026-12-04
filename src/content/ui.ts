@@ -1,6 +1,6 @@
 import type { L } from './types'
 
-export type SectionId = 'education' | 'experience' | 'projects' | 'toolkit' | 'contact'
+export type SectionId = 'education' | 'experience' | 'projects' | 'toolkit' | 'contact' | 'languages'
 
 export interface SectionMeta {
   id: SectionId
@@ -61,6 +61,16 @@ export const sections: SectionMeta[] = [
       fr: 'E-mail, téléphone ou réseaux — et le CV en PDF.',
     },
   },
+  {
+    id: 'languages',
+    number: '06',
+    kicker: { en: 'Communication', fr: 'Communication' },
+    title: { en: 'Languages', fr: 'Langues' },
+    description: {
+      en: 'Levels on the Common European Framework (CEFR).',
+      fr: 'Niveaux selon le Cadre européen commun de référence (CECRL).',
+    },
+  },
 ]
 
 /** Interface copy. Content lives in profile.ts. */
@@ -100,6 +110,7 @@ export const ui = {
   projectsCount: { en: 'projects', fr: 'projets' },
   toolsCount: { en: 'tools', fr: 'outils' },
   schoolsCount: { en: 'schools', fr: 'écoles' },
+  languagesCount: { en: 'languages', fr: 'langues' },
   channels: { en: 'channels', fr: 'canaux' },
   stack: { en: 'Stack', fr: 'Stack' },
   location: { en: 'Location', fr: 'Lieu' },
@@ -129,7 +140,8 @@ export const ui = {
   },
   education: {
     credentials: { en: 'Credentials', fr: 'Certifications' },
-    languages: { en: 'Languages', fr: 'Langues' },
+  },
+  languageLevel: {
     native: { en: 'Native', fr: 'Langue maternelle' },
     cefr: { en: 'CEFR', fr: 'CECRL' },
   },
