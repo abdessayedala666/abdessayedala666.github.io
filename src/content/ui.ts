@@ -100,7 +100,6 @@ export const ui = {
   based: { en: 'Based in', fr: 'Basé à' },
   localTime: { en: 'Local time', fr: 'Heure locale' },
   studying: { en: 'Studying at', fr: 'Études' },
-  languages: { en: 'Languages', fr: 'Langues' },
   updated: { en: 'Last updated', fr: 'Mis à jour' },
   present: { en: 'present', fr: 'présent' },
   ongoing: { en: 'Ongoing', fr: 'En cours' },

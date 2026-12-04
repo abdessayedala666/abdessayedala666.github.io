@@ -92,10 +92,6 @@
   align-items: baseline;
 }
 
-.meta dd.meta__inline {
-  display: block;
-}
-
 .local-time {
   font-variant-numeric: tabular-nums;
 }

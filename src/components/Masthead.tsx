@@ -119,16 +119,6 @@ export function Masthead() {
             </dd>
           </div>
           <div>
-            <dt>{t(ui.languages)}</dt>
-            <dd className="mono meta__inline">
-              {profile.languages.map((l) => (
-                <abbr key={l.code} title={t(l.name)}>
-                  {l.code}
-                </abbr>
-              ))}
-            </dd>
-          </div>
-          <div>
             <dt>{t(ui.updated)}</dt>
             <dd className="mono">
               <time dateTime={__BUILD__.updated}>{__BUILD__.updated}</time>
