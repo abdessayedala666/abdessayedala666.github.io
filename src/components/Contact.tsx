@@ -45,10 +45,10 @@ function CopyButton({ value }: { value: string }) {
 export function Contact() {
   const t = useT()
   const lang = useLang()
-  const { email, phone, links } = profile.contact
+  const { email, links } = profile.contact
   const cv = __BUILD__.cv
   const base = import.meta.env.BASE_URL
-  const count = 1 + (phone ? 1 : 0) + links.length
+  const count = 1 + links.length
 
   return (
     <Section id="contact" meta={`${pad2(count)} ${t(ui.channels)}`}>
@@ -66,15 +66,6 @@ export function Contact() {
                 <CopyButton value={email} />
               </span>
             </li>
-            {phone && (
-              <li>
-                <span className="channels__kind label">{t(ui.contact.phone)}</span>
-                <a className="channels__value" href={phone.href}>
-                  {phone.display}
-                </a>
-                <span className="channels__action" />
-              </li>
-            )}
             {links.map((l) => (
               <li key={l.href}>
                 <span className="channels__kind label">{l.label}</span>

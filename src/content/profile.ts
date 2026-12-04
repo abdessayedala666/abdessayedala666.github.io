@@ -53,7 +53,6 @@ export const profile: Profile = {
 
   contact: {
     email: 'ala.abdessayed@imt-atlantique.net',
-    phone: { display: '+33 6 71 93 95 42', href: 'tel:+33671939542' },
     links: [
       {
         label: 'GitHub',
@@ -442,14 +441,6 @@ export const profile: Profile = {
         en: 'Ranked 101 of 1,780 in the national engineering entrance exam.',
         fr: 'Rang 101/1780 au concours national d’entrée aux écoles d’ingénieurs.',
       },
-    },
-  ],
-
-  credentials: [
-    {
-      name: 'TOEIC',
-      value: { en: '990 / 990', fr: '990 / 990' },
-      note: { en: 'Maximum score', fr: 'Score maximal' },
     },
   ],
 

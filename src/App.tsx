@@ -36,8 +36,8 @@ function Home() {
         <Experience />
         <Projects />
         <Toolkit />
-        <Contact />
         <Languages />
+        <Contact />
       </main>
     </>
   )

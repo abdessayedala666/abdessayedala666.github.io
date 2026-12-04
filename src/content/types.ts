@@ -77,12 +77,6 @@ export interface Education {
   note?: L
 }
 
-export interface Credential {
-  name: string
-  value: L
-  note: L
-}
-
 export interface Language {
   name: L
   code: string
@@ -111,14 +105,11 @@ export interface Profile {
   intro: { lede: L; body: L[] }
   contact: {
     email: string
-    /** Set to null to hide the phone number from the site. */
-    phone: { display: string; href: string } | null
     links: { label: string; handle: string; href: string }[]
   }
   experience: Experience[]
   projects: Project[]
   skills: SkillGroup[]
   education: Education[]
-  credentials: Credential[]
   languages: Language[]
 }

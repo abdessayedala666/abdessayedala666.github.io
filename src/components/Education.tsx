@@ -41,20 +41,6 @@ export function Education() {
         })}
       </div>
 
-      <div className="row credentials">
-        <p className="m label">{t(ui.education.credentials)}</p>
-        <div className="c credentials__body">
-          <ul className="credentials__list">
-            {profile.credentials.map((c) => (
-              <li key={c.name}>
-                <span className="credentials__name">{c.name}</span>
-                <span className="credentials__value mono">{t(c.value)}</span>
-                <span className="credentials__note muted">{t(c.note)}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
     </Section>
   )
 }

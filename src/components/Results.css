@@ -121,14 +121,14 @@
 
 .results__dot--before {
   left: var(--before);
-  background: var(--paper);
+  background: var(--surface);
   border: 1.5px solid var(--muted);
 }
 
 .results__dot--after {
   left: var(--after);
   background: var(--ink);
-  box-shadow: 0 0 0 2px var(--paper);
+  box-shadow: 0 0 0 2px var(--surface);
 }
 
 .results__row:hover .results__dot--after {

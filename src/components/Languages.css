@@ -5,7 +5,7 @@
 
 .languages li {
   display: grid;
-  grid-template-columns: 9rem auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 1.25rem;
   padding-block: 0.6rem;
@@ -13,8 +13,22 @@
 }
 
 .languages__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
   font-size: 1.0625rem;
   color: var(--ink);
+}
+
+.languages__note {
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  font-size: 0.71875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
 }
 
 .level {
@@ -46,11 +60,6 @@
 
 @media (max-width: 47.99rem) {
   .languages li {
-    grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.25rem 1rem;
-  }
-
-  .languages__note {
-    grid-column: 1 / -1;
   }
 }

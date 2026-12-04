@@ -34,9 +34,11 @@ export function Languages() {
         <ul className="c languages">
           {profile.languages.map((l) => (
             <li key={l.code}>
-              <span className="languages__name">{t(l.name)}</span>
+              <span className="languages__name">
+                {t(l.name)}
+                {l.note && <span className="languages__note mono">{t(l.note)}</span>}
+              </span>
               <LevelMeter lang={l} />
-              {l.note && <span className="languages__note mono small muted">{t(l.note)}</span>}
             </li>
           ))}
         </ul>

@@ -10,7 +10,6 @@ const SELECTOR = [
   '.case__figure',
   '.case__notes',
   '.toolkit__group',
-  '.credentials',
   '.contact',
   '.languages-list',
 ].join(',')

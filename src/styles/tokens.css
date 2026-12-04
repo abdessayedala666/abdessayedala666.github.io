@@ -18,6 +18,11 @@
   --planned: light-dark(#c9c6bc, #45443f);
   --accent: light-dark(#b3401a, #e8774a);
   --accent-wash: light-dark(#b3401a1f, #e8774a26);
+  /* Every other section sits on a slightly deeper band. Text contrast on it: muted 4.58:1 / 5.01:1. */
+  --band: light-dark(#eae7de, #1f1e1c);
+  --band-rule: light-dark(#d3cfc4, #34332f);
+  /* The background a component sits on; components that mask lines use it. */
+  --surface: var(--paper);
 
   --serif: 'Newsreader', ui-serif, Georgia, 'Times New Roman', serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
@@ -35,7 +40,7 @@
   --col-aside: 13.5rem;
   --col-gap: 3rem;
   --head-h: 2.875rem;
-  --section-space: clamp(3rem, 5.5vw, 4.75rem);
+  --section-space: clamp(2.25rem, 4vw, 3.5rem);
 
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);

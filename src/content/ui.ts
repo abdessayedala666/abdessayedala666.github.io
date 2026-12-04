@@ -15,7 +15,7 @@ export const sections: SectionMeta[] = [
     id: 'education',
     number: '01',
     kicker: { en: 'Records', fr: 'Parcours' },
-    title: { en: 'Education & credentials', fr: 'Formation & certifications' },
+    title: { en: 'Education', fr: 'Formation' },
     description: {
       en: 'Engineering studies between France and Tunisia.',
       fr: 'Études d’ingénieur entre la France et la Tunisie.',
@@ -52,23 +52,23 @@ export const sections: SectionMeta[] = [
     },
   },
   {
-    id: 'contact',
-    number: '05',
-    kicker: { en: 'Correspondence', fr: 'Correspondance' },
-    title: { en: 'Contact', fr: 'Contact' },
-    description: {
-      en: 'Email, phone or the usual networks — and the CV as a PDF.',
-      fr: 'E-mail, téléphone ou réseaux — et le CV en PDF.',
-    },
-  },
-  {
     id: 'languages',
-    number: '06',
+    number: '05',
     kicker: { en: 'Communication', fr: 'Communication' },
     title: { en: 'Languages', fr: 'Langues' },
     description: {
       en: 'Levels on the Common European Framework (CEFR).',
       fr: 'Niveaux selon le Cadre européen commun de référence (CECRL).',
+    },
+  },
+  {
+    id: 'contact',
+    number: '06',
+    kicker: { en: 'Correspondence', fr: 'Correspondance' },
+    title: { en: 'Contact', fr: 'Contact' },
+    description: {
+      en: 'Email or the usual networks — and the CV as a PDF.',
+      fr: 'E-mail ou réseaux — et le CV en PDF.',
     },
   },
 ]
@@ -137,9 +137,6 @@ export const ui = {
   toolkit: {
     usedIn: { en: 'Used in', fr: 'Utilisé dans' },
   },
-  education: {
-    credentials: { en: 'Credentials', fr: 'Certifications' },
-  },
   languageLevel: {
     native: { en: 'Native', fr: 'Langue maternelle' },
     cefr: { en: 'CEFR', fr: 'CECRL' },
@@ -150,7 +147,6 @@ export const ui = {
       fr: 'Ouvert à un stage de fin d’études de six mois en DevOps & Cloud, à partir d’avril 2027.',
     },
     email: { en: 'Email', fr: 'E-mail' },
-    phone: { en: 'Phone', fr: 'Téléphone' },
     cv: { en: 'CV', fr: 'CV' },
     cvLabel: { en: 'Download CV', fr: 'Télécharger le CV' },
     cvLang: { en: 'PDF, in French', fr: 'PDF, en français' },

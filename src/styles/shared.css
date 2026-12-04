@@ -177,6 +177,11 @@
   border-top: 0;
 }
 
+/* The section's own padding closes the list. */
+.entry:last-child {
+  padding-bottom: 0;
+}
+
 .entry__margin {
   display: grid;
   gap: 0.35rem;
