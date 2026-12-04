@@ -2,6 +2,11 @@
   padding-top: var(--section-space);
 }
 
+/* The page ends on the last section: give it room to breathe. */
+.section:last-child {
+  padding-bottom: calc(var(--section-space) * 1.25);
+}
+
 .section__head {
   margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
   padding-top: 1rem;
