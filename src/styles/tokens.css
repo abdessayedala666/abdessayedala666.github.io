@@ -1,0 +1,61 @@
+/*
+ * Design tokens.
+ * Palette: warm paper, near-black ink, one rust accent used sparingly
+ * (status, "today", focus). Dark mode is its own set of steps, not an inversion.
+ */
+:root {
+  color-scheme: light dark;
+
+  --paper: light-dark(#f4f2ec, #131312);
+  --paper-raised: light-dark(#ece9e1, #1b1b19);
+  --ink: light-dark(#171715, #edebe5);
+  --ink-2: light-dark(#2f2e2b, #cfcdc6);
+  --muted: light-dark(#696760, #8f8d86);
+  --faint: light-dark(#aeaba2, #5b5954);
+  --rule: light-dark(#dad7ce, #2c2b28);
+  --grid-dot: light-dark(#cdcabf, #3a3935);
+  --planned: light-dark(#c9c6bc, #45443f);
+  --accent: light-dark(#b3401a, #e8774a);
+  --accent-wash: light-dark(#b3401a1f, #e8774a26);
+
+  --serif: 'Newsreader', ui-serif, Georgia, 'Times New Roman', serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --fs-label: 0.71875rem; /* 11.5px — mono, uppercase */
+  --fs-small: 0.8125rem; /* 13px */
+  --fs-body: 1.125rem; /* 18px */
+  --fs-title: 1.375rem;
+  --fs-section: clamp(1.875rem, 1.35rem + 1.7vw, 2.625rem);
+  --fs-name: clamp(3rem, 1.7rem + 5.2vw, 5.5rem);
+
+  --page-max: 80rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --col-margin: 11rem;
+  --col-aside: 13.5rem;
+  --col-gap: 3rem;
+  --head-h: 2.875rem;
+  --section-space: clamp(4.5rem, 9vw, 8rem);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@media (max-width: 71.99rem) {
+  :root {
+    --col-margin: 8.5rem;
+    --col-gap: 2rem;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  :root {
+    --fs-body: 1.0625rem;
+  }
+}

@@ -1,0 +1,24 @@
+.entry__head {
+  margin-bottom: 1.35rem;
+}
+
+.entry__org {
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.entry__org .muted {
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.entry__head .entry__role {
+  margin-top: 0.4rem;
+  font-size: clamp(1.4rem, 1.2rem + 0.6vw, 1.75rem);
+  letter-spacing: -0.01em;
+}

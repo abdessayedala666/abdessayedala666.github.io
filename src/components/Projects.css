@@ -1,0 +1,128 @@
+.case {
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.case + .case {
+  padding-top: clamp(2.5rem, 5vw, 3.5rem);
+  border-top: 1px solid var(--rule);
+}
+
+.case__margin {
+  display: grid;
+  gap: 0.2rem;
+  padding-top: 0.5rem;
+}
+
+.case__id {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.case__title {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.case__summary {
+  max-width: 38rem;
+  margin-top: 0.85rem;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.specs {
+  max-width: 38rem;
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--ink);
+}
+
+.specs > div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.specs dt {
+  padding-top: 0.3rem;
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.specs dd {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.case__links {
+  gap: 0.3rem;
+}
+
+/* Repository paths read as code. */
+.case__links a {
+  font-family: var(--mono);
+  font-size: var(--fs-small);
+  overflow-wrap: anywhere;
+}
+
+.case__figure {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.case__figure > .m {
+  padding-top: 0.6rem;
+}
+
+/* The figure number sits in the margin on wide screens, inline on phones. */
+.caption__fig--inline {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.case__notes {
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+}
+
+.case__notes > .m {
+  padding-top: 0.3rem;
+}
+
+@media (max-width: 47.99rem) {
+  .case__margin {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding-top: 0;
+  }
+
+  .case__figure > .m {
+    display: none;
+  }
+
+  .caption__fig--inline {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .specs > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+}

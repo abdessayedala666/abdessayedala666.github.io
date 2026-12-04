@@ -1,0 +1,115 @@
+/* Architecture drawings: hairlines on a dot grid, mono labels, ink-filled key actors. */
+.diagram-frame {
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  scrollbar-width: thin;
+}
+
+.diagram-hint {
+  display: none;
+  margin-top: 0.4rem;
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+@media (max-width: 37.5rem) {
+  .diagram-hint {
+    display: block;
+  }
+}
+
+.diagram {
+  width: 100%;
+  min-width: 37.5rem;
+  height: auto;
+  color: var(--ink);
+}
+
+.diagram__grid-dot {
+  fill: var(--grid-dot);
+}
+
+.diagram__box rect {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.diagram__box--strong rect {
+  fill: var(--ink);
+}
+
+.diagram__label {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.diagram__sub {
+  font-family: var(--mono);
+  font-size: 10px;
+  fill: var(--muted);
+}
+
+.diagram__box--strong .diagram__label {
+  fill: var(--paper);
+}
+
+.diagram__box--strong .diagram__sub {
+  fill: var(--faint);
+}
+
+.diagram__group rect {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.diagram__group-label,
+.diagram__note,
+.diagram__edge-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  fill: var(--muted);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.diagram__group-label {
+  text-transform: uppercase;
+  dominant-baseline: middle;
+}
+
+.diagram__group .diagram__label-bg {
+  fill: var(--paper);
+  stroke: none;
+}
+
+.diagram__note {
+  font-weight: 500;
+  fill: var(--ink);
+  letter-spacing: 0.1em;
+}
+
+.diagram__edge path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.diagram__arrowhead {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+
+.diagram__divider {
+  stroke: var(--rule);
+  stroke-dasharray: 2 4;
+}

@@ -1,0 +1,116 @@
+.entry--edu .entry__role {
+  font-size: clamp(1.4rem, 1.2rem + 0.6vw, 1.75rem);
+  letter-spacing: -0.01em;
+}
+
+.entry__full {
+  margin-top: 0.2rem;
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.entry__degree {
+  margin-top: 0.75rem;
+  color: var(--ink-2);
+}
+
+.entry__note {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  padding: 0.35rem 0.7rem;
+  border-left: 2px solid var(--accent);
+  background: var(--paper-raised);
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* Credentials and languages */
+.credentials {
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.credentials > .m {
+  padding-top: 0.3rem;
+}
+
+.credentials__list,
+.languages {
+  max-width: 38rem;
+  border-top: 1px solid var(--ink);
+}
+
+.credentials__list li,
+.languages li {
+  display: grid;
+  grid-template-columns: 9rem auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1.25rem;
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.credentials__name,
+.languages__name {
+  font-size: 1.0625rem;
+  color: var(--ink);
+}
+
+.credentials__value {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.credentials__note {
+  font-style: italic;
+}
+
+.credentials__sub {
+  margin-top: 2.25rem;
+  margin-bottom: 0.6rem;
+}
+
+.level {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.level__cells {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.level__cells > span {
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 1px solid var(--faint);
+}
+
+.level__cells > span.is-on {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.level__text {
+  font-size: 0.75rem;
+  color: var(--ink-2);
+}
+
+@media (max-width: 47.99rem) {
+  .credentials__list li,
+  .languages li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem 1rem;
+  }
+
+  .credentials__note,
+  .languages__note {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,96 @@
+.contact__lead {
+  max-width: 36rem;
+  margin-bottom: 2.25rem;
+  font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.125rem);
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.channels {
+  border-top: 1px solid var(--ink);
+}
+
+.channels li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.channels__value {
+  justify-self: start;
+  display: inline-flex;
+  align-items: baseline;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.35;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  /* An underline that draws in from the left on hover. */
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  transition: background-size 0.35s var(--ease);
+}
+
+.channels__value:hover {
+  background-size: 100% 1px;
+}
+
+.channels__value .icon {
+  align-self: center;
+  margin-left: 0.4em;
+  font-size: 0.875em;
+  color: var(--muted);
+}
+
+.channels__action {
+  justify-self: end;
+}
+
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition:
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+.copy:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.copy.is-copied {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.no-js .copy {
+  display: none;
+}
+
+@media (max-width: 47.99rem) {
+  .channels li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.2rem 1rem;
+  }
+
+  .channels__kind {
+    grid-column: 1 / -1;
+  }
+}

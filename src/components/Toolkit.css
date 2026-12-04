@@ -1,0 +1,145 @@
+.toolkit__groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 2.75rem 3rem;
+}
+
+.toolkit__group-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.toolkit__group-num {
+  color: var(--muted);
+}
+
+.toolkit__note {
+  margin-left: auto;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.toolkit__items li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.42rem;
+  border-bottom: 1px solid var(--rule);
+  transition: opacity 0.2s var(--ease);
+}
+
+.toolkit__name {
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.toolkit__detail {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.toolkit__refs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.3rem;
+}
+
+.toolkit__refs a {
+  padding: 0.05rem 0.3rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 0.65625rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.toolkit__refs a:hover,
+.toolkit__refs a.is-active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* While an entry is pointed at, tools that are not part of it step back. */
+.toolkit__groups.has-focus .toolkit__items li:not(.is-related) {
+  opacity: 0.38;
+}
+
+.toolkit__items li.is-related .toolkit__name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--accent);
+}
+
+/* The key, in the section margin. */
+.toolkit__key {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: 1.5rem;
+}
+
+.toolkit__key a {
+  display: flex;
+  gap: 0.55rem;
+  align-items: baseline;
+  padding-block: 0.15rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.toolkit__key a:hover,
+.toolkit__key a.is-active {
+  color: var(--ink);
+}
+
+.toolkit__key-id {
+  flex: none;
+  font-size: 0.65625rem;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.toolkit__key a.is-active .toolkit__key-id {
+  color: var(--accent);
+}
+
+@media (max-width: 71.99rem) {
+  .toolkit__groups {
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 2.25rem 2rem;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .toolkit__key {
+    flex-basis: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.1rem 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .toolkit__key a {
+    font-size: 0.8125rem;
+  }
+}

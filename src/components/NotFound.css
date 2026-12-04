@@ -1,0 +1,37 @@
+.not-found {
+  min-height: calc(100vh - var(--head-h));
+  padding-block: clamp(4rem, 12vw, 9rem);
+}
+
+.not-found__code {
+  padding-top: 0.6rem;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+.not-found__code span {
+  color: var(--accent);
+}
+
+.not-found__title {
+  margin-bottom: 1rem;
+  font-size: var(--fs-section);
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+}
+
+.not-found__title--fr {
+  font-size: 1.5rem;
+}
+
+.not-found .prose + p {
+  margin-top: 1.25rem;
+}
+
+.not-found__rule {
+  margin-block: 2.5rem;
+  max-width: 38rem;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}

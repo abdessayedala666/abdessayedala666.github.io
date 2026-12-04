@@ -1,0 +1,79 @@
+/*
+ * The page grid.
+ *
+ *   ┌ margin ┐ ┌──────── main ────────┐ ┌ aside ┐
+ *   labels,    reading column             notes,
+ *   dates      (≈ 70 characters)          metadata
+ *
+ * Children opt into a column with .m / .c / .a, or .w for main + aside.
+ * Tablet: the aside drops under the main column. Phone: one column.
+ */
+.page {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--col-margin) minmax(0, 1fr) var(--col-aside);
+  column-gap: var(--col-gap);
+  align-items: start;
+}
+
+.row > .m {
+  grid-column: 1;
+}
+
+.row > .c {
+  grid-column: 2;
+}
+
+.row > .a {
+  grid-column: 3;
+}
+
+.row > .w {
+  grid-column: 2 / 4;
+}
+
+.prose {
+  max-width: 38rem;
+}
+
+.prose > p + p {
+  margin-top: 1em;
+}
+
+@media (max-width: 71.99rem) {
+  .row {
+    grid-template-columns: var(--col-margin) minmax(0, 1fr);
+  }
+
+  .row > .a,
+  .row > .w {
+    grid-column: 2;
+  }
+
+  .row > .a {
+    margin-top: 1.75rem;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .row > .m,
+  .row > .c,
+  .row > .a,
+  .row > .w {
+    grid-column: 1;
+  }
+
+  .row > .m {
+    margin-bottom: 1rem;
+  }
+}
