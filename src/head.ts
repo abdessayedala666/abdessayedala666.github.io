@@ -22,15 +22,14 @@ export function renderHead({ page, lang, siteUrl, base }: HeadOptions): string {
   const description = translate(ui.meta.description, lang)
   // Absolute when the public URL is known (CI), root-relative otherwise.
   const abs = (path: string) => (siteUrl ? `${siteUrl}/${path}` : `${base}${path}`)
-  const path = lang === 'fr' ? 'fr/' : ''
+  const path = lang === 'en' ? 'en/' : ''
 
   const tags = [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}" />`,
     `<meta name="author" content="${esc(profile.name)}" />`,
-    `<meta name="color-scheme" content="light dark" />`,
-    `<meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />`,
-    `<meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)" />`,
+    `<meta name="color-scheme" content="light" />`,
+    `<meta name="theme-color" content="#f4f2ec" />`,
   ]
 
   if (page === '404') {
@@ -43,8 +42,8 @@ export function renderHead({ page, lang, siteUrl, base }: HeadOptions): string {
   if (siteUrl) {
     tags.push(
       `<link rel="canonical" href="${url}" />`,
-      `<link rel="alternate" hreflang="en" href="${abs('')}" />`,
-      `<link rel="alternate" hreflang="fr" href="${abs('fr/')}" />`,
+      `<link rel="alternate" hreflang="fr" href="${abs('')}" />`,
+      `<link rel="alternate" hreflang="en" href="${abs('en/')}" />`,
       `<link rel="alternate" hreflang="x-default" href="${abs('')}" />`,
       `<meta property="og:url" content="${url}" />`,
     )

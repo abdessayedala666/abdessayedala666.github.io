@@ -15,7 +15,7 @@ export function Pipeline({ stages, note, fig }: { stages: L<string[]>; note: L; 
     <figure className="figure pipeline">
       <ol className="pipeline__stages" style={{ '--stages': list.length } as CSSProperties}>
         {list.map((stage, i) => (
-          <li key={stage} className="pipeline__stage">
+          <li key={stage} className="pipeline__stage" style={{ '--i': i } as CSSProperties}>
             <span className="pipeline__check" aria-hidden="true">
               <Icon name="check" />
             </span>

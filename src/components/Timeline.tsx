@@ -104,6 +104,8 @@ export function Timeline() {
   useEffect(() => setNow(new Date()), [])
   const today = monthIndexOfDate(now)
   const years = Array.from({ length: END_YEAR - START_YEAR }, (_, i) => START_YEAR + i)
+  // Row index across all groups, used to stagger the bars as they draw in.
+  const rowOffset = groups.map((_, gi) => groups.slice(0, gi).reduce((n, g) => n + g.rows.length, 0))
   const todayLabel = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
 
   return (
@@ -121,14 +123,18 @@ export function Timeline() {
             </span>
           </div>
 
-          {groups.map((g) => (
+          {groups.map((g, gi) => (
             <div className="tl-group" key={g.key} role="group" aria-labelledby={`tl-${g.key}`}>
               <p className="tl-group__title label" id={`tl-${g.key}`}>
                 {t(g.title)}
               </p>
               <ol className="tl-rows">
-                {g.rows.map((row) => (
-                  <li className={`tl-row${row.open ? ' tl-row--open' : ''}`} key={row.key}>
+                {g.rows.map((row, ri) => (
+                  <li
+                    className={`tl-row${row.open ? ' tl-row--open' : ''}`}
+                    key={row.key}
+                    style={{ '--row': rowOffset[gi] + ri } as CSSProperties}
+                  >
                     <a className="tl-row__label" href={row.href}>
                       <span className="tl-row__name">{row.label}</span>
                       <span className="tl-row__dates mono">

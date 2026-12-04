@@ -46,7 +46,7 @@ export function Results({ results, fig }: { results: Result[]; fig: number }) {
             '--i': i,
           } as CSSProperties
           return (
-            <li className="results__row" key={i}>
+            <li className={`results__row ${r.change > 0 ? 'is-up' : 'is-down'}`} key={i}>
               <span className="results__metric">
                 <span className="results__name">{t(r.metric)}</span>
                 <span className="results__scope">{t(r.scope)}</span>
@@ -57,7 +57,7 @@ export function Results({ results, fig }: { results: Result[]; fig: number }) {
                 <span className="results__dot results__dot--before" />
                 <span className="results__dot results__dot--after" />
               </span>
-              <span className={`results__num mono ${r.change > 0 ? 'is-up' : 'is-down'}`}>
+              <span className="results__num mono">
                 {formatChange(r.change, lang)}
               </span>
               <span className="results__detail mono">{r.detail ? t(r.detail) : ''}</span>

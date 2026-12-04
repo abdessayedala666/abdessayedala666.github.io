@@ -32,14 +32,16 @@ export function RunningHead({ showSection = true }: { showSection?: boolean }) {
 
         {showSection && (
           <p className="running-head__section" aria-hidden="true">
-            {section ? (
-              <>
-                <span className="running-head__num">§{section.number}</span>
-                <span className="running-head__title">{t(section.title)}</span>
-              </>
-            ) : (
-              <span className="running-head__title">{t(ui.index)}</span>
-            )}
+            <span className="running-head__current" key={section?.id ?? 'index'}>
+              {section ? (
+                <>
+                  <span className="running-head__num">§{section.number}</span>
+                  <span className="running-head__title">{t(section.title)}</span>
+                </>
+              ) : (
+                <span className="running-head__title">{t(ui.index)}</span>
+              )}
+            </span>
           </p>
         )}
 
@@ -47,20 +49,20 @@ export function RunningHead({ showSection = true }: { showSection?: boolean }) {
           <nav className="lang-switch" aria-label={t(ui.language)}>
             <a
               href={`${base}${hash}`}
-              hrefLang="en"
-              lang="en"
-              aria-current={lang === 'en' ? 'page' : undefined}
-            >
-              EN<span className="sr-only"> — English</span>
-            </a>
-            <span aria-hidden="true">/</span>
-            <a
-              href={`${base}fr/${hash}`}
               hrefLang="fr"
               lang="fr"
               aria-current={lang === 'fr' ? 'page' : undefined}
             >
               FR<span className="sr-only"> — Français</span>
+            </a>
+            <span aria-hidden="true">/</span>
+            <a
+              href={`${base}en/${hash}`}
+              hrefLang="en"
+              lang="en"
+              aria-current={lang === 'en' ? 'page' : undefined}
+            >
+              EN<span className="sr-only"> — English</span>
             </a>
           </nav>
           <ThemeToggle />

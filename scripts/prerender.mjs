@@ -28,7 +28,7 @@ export async function prerender({ dist, ssrEntry }) {
   for (const page of pages) {
     const { html, head, lang } = render(page.id, { siteUrl, base })
     const out = template
-      .replace('<html lang="en"', `<html lang="${lang}"`)
+      .replace(/<html lang="[a-z-]+"/, `<html lang="${lang}"`)
       .replace(/<title>[\s\S]*?<\/title>/, '')
       .replace('<!--app-head-->', `${head}\n    ${preloads}`)
       .replace('<div id="root"><!--app-html--></div>', `<div id="root" data-page="${page.id}">${html}</div>`)

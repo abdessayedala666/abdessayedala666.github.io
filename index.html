@@ -1,21 +1,19 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="fr" class="no-js">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Ala Abdessayed — DevOps &amp; Cloud engineering student</title>
+    <title>Ala Abdessayed — Élève-ingénieur DevOps &amp; Cloud</title>
     <script>
-      // Runs before first paint: resolve the theme so there is no flash.
+      // Runs before first paint. Light is the default; dark only if the visitor chose it.
       ;(function () {
         var d = document.documentElement
         d.classList.replace('no-js', 'js')
+        var t = 'light'
         try {
-          var t = localStorage.getItem('theme')
-          if (t !== 'light' && t !== 'dark') {
-            t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-          }
-          d.dataset.theme = t
+          if (localStorage.getItem('theme') === 'dark') t = 'dark'
         } catch (e) {}
+        d.dataset.theme = t
       })()
     </script>
     <link rel="icon" href="%BASE_URL%favicon.ico" sizes="32x32" />

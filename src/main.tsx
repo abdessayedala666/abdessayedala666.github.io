@@ -3,6 +3,8 @@ import './styles/index.css'
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { App, type PageId } from './App'
+// Motion last, so its reveal states win over component defaults.
+import './styles/motion.css'
 
 const root = document.getElementById('root')!
 
@@ -11,9 +13,9 @@ function currentPage(): PageId {
   const fromHtml = root.dataset.page as PageId | undefined
   if (fromHtml) return fromHtml
   const path = location.pathname.slice(import.meta.env.BASE_URL.length - 1)
-  if (path.startsWith('/fr')) return 'home-fr'
+  if (path.startsWith('/en')) return 'home-en'
   if (path.startsWith('/404')) return '404'
-  return 'home-en'
+  return 'home-fr'
 }
 
 const app = (

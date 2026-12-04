@@ -4,9 +4,10 @@ Personal site of **Ala Abdessayed**, DevOps & Cloud engineering student at IMT A
 
 The site is laid out like an engineering logbook rather than a résumé template: numbered sections in an editorial three-column grid, a chronology chart, experience written as log entries, projects documented as short case studies with architecture figures, and a toolkit indexed back to the entries where each tool was used.
 
-- **Bilingual**: English at `/`, French at `/fr/`, with switching that keeps your place on the page.
+- **Bilingual**: French at `/` (the default), English at `/en/`, with switching that keeps your place on the page.
 - **Static and fast**: every page is prerendered to HTML at build time and then hydrated, so content shows before any JavaScript runs.
-- **Light and dark** themes, from the system setting or a toggle, with no flash on load.
+- **Light by default**, with a dark theme one click away. The choice is remembered and applied with no flash on load.
+- **Quiet motion**: the masthead settles in on load, sections and figures draw in as you scroll, the section you jump to is marked briefly, and the language switch cross-fades. All of it is turned off when the system asks for reduced motion.
 - **Accessible**: semantic landmarks, a skip link, visible focus, figures with text alternatives, reduced-motion support.
 - **No backend, trackers or cookies.** Fonts are self-hosted.
 
@@ -27,7 +28,7 @@ Requirements: **Node.js 22.12 or newer** (see `.nvmrc`) and npm.
 git clone https://github.com/<your-user>/<your-repo>.git
 cd <your-repo>
 npm install
-npm run dev        # http://localhost:5173 (French version at /fr/)
+npm run dev        # http://localhost:5173 (English version at /en/)
 ```
 
 | Command | What it does |
@@ -52,7 +53,7 @@ The workflow in `.github/workflows/deploy.yml` builds and publishes the site on 
    git remote add origin https://github.com/<your-user>/<your-repo>.git
    git push -u origin main
    ```
-3. **Enable Pages**: on GitHub, open *Settings → Pages* and under *Build and deployment → Source*, choose **GitHub Actions**.
+3. **Enable Pages**: on GitHub, open *Settings → Pages* and under *Build and deployment → Source*, choose **GitHub Actions**. Do not leave it on *Deploy from a branch*: GitHub would then publish the raw source files (`index.html` pointing at `/src/main.tsx`) instead of the build, and every other page, such as `/en/`, would return a 404.
 4. **Run it**: open the *Actions* tab. If the first run started before Pages was enabled, re-run it with *Run workflow*. When it finishes, the URL is shown on the run and under *Settings → Pages*.
 
 From then on, every push to `main` redeploys the site.
@@ -97,14 +98,14 @@ All content lives in **`src/content/profile.ts`**: identity, introduction, exper
 public/                        Favicons, social card, CV (copied as-is)
 scripts/
   build.mjs                    Client build → SSR build → prerender
-  prerender.mjs                Writes index.html, fr/index.html, 404.html, sitemap, robots
+  prerender.mjs                Writes index.html, en/index.html, 404.html, sitemap, robots
   assets/og-image.html         Template for the social preview card
 src/
   content/                     profile.ts (content), ui.ts (interface copy), types.ts
   components/                  One component per section, each with its stylesheet
     figures/                   Architecture diagrams and their small SVG kit
-  lib/                         i18n, dates, formatting, hooks
-  styles/                      Tokens, base, grid, shared pieces
+  lib/                         i18n, dates, formatting, hooks, scroll reveal
+  styles/                      Tokens, base, grid, shared pieces, motion
   App.tsx                      Page assembly and route list
   entry-server.tsx             Server renderer used by the prerender step
   main.tsx                     Browser entry (hydration)
@@ -113,8 +114,9 @@ src/
 
 ## How it works
 
-- **Prerendering.** `npm run build` builds the client bundle, then a server bundle of the same components, and renders each route (`/`, `/fr/`, `/404.html`) to static HTML. The browser hydrates that HTML. Values that depend on the visitor's clock (local time, the "today" marker) start from the build time and update after hydration, so the markup always matches.
-- **Theme.** A tiny inline script in `index.html` applies the saved or system theme before first paint. Colours use CSS `light-dark()`.
+- **Prerendering.** `npm run build` builds the client bundle, then a server bundle of the same components, and renders each route (`/`, `/en/`, `/404.html`) to static HTML. The browser hydrates that HTML. Values that depend on the visitor's clock (local time, the "today" marker) start from the build time and update after hydration, so the markup always matches.
+- **Theme.** Light unless the visitor chose dark. A tiny inline script in `index.html` applies the saved choice before first paint. Colours use CSS `light-dark()`.
+- **Motion.** `src/styles/motion.css` holds every animation, gated on `prefers-reduced-motion: no-preference`. `src/lib/reveal.ts` marks blocks below the fold and reveals them once with an `IntersectionObserver`, so content is never hidden without JavaScript. Page-to-page changes use cross-document View Transitions where the browser supports them.
 - **Reading progress.** The hairline under the running head is a CSS scroll-driven animation, with no JavaScript. Browsers without support simply don't show it.
 - **404.** GitHub Pages serves `404.html` for unknown URLs. It is prerendered in the same style.
 

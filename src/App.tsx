@@ -13,17 +13,20 @@ import { Section } from './components/Section'
 import { Timeline } from './components/Timeline'
 import { Toolkit } from './components/Toolkit'
 import { LangProvider, useT } from './lib/i18n'
+import { useReveal } from './lib/reveal'
 
 export type PageId = 'home-en' | 'home-fr' | '404'
 
+/** French is the default language (served at /), English lives at /en/. */
 export const pages: { id: PageId; lang: Lang; file: string; path: string }[] = [
-  { id: 'home-en', lang: 'en', file: 'index.html', path: '' },
-  { id: 'home-fr', lang: 'fr', file: 'fr/index.html', path: 'fr/' },
-  { id: '404', lang: 'en', file: '404.html', path: '404.html' },
+  { id: 'home-fr', lang: 'fr', file: 'index.html', path: '' },
+  { id: 'home-en', lang: 'en', file: 'en/index.html', path: 'en/' },
+  { id: '404', lang: 'fr', file: '404.html', path: '404.html' },
 ]
 
 function Home() {
   const t = useT()
+  useReveal()
   return (
     <>
       <a className="skip-link" href="#content">
