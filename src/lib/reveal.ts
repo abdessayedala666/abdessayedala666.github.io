@@ -3,7 +3,6 @@ import { useEffect } from 'react'
 /** Blocks that slide in as they enter the viewport. */
 const SELECTOR = [
   '.section__head',
-  '.timeline',
   '.entry',
   '.results',
   '.pipeline',
@@ -13,7 +12,6 @@ const SELECTOR = [
   '.toolkit__group',
   '.credentials',
   '.contact',
-  '.colophon > .row',
 ].join(',')
 
 /**

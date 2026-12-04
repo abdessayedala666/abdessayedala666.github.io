@@ -105,8 +105,8 @@ function CaseStudy({ project, fig }: { project: Project; fig: number }) {
 
 export function Projects() {
   const t = useT()
-  // Fig. 1 is the chronology, then the experience figures.
-  const first = 2 + experienceFigureCount
+  // Project figures continue after the experience figures.
+  const first = 1 + experienceFigureCount
   return (
     <Section id="projects" meta={`${pad2(profile.projects.length)} ${t(ui.projectsCount)}`}>
       {profile.projects.map((p, i) => (

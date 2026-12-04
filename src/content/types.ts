@@ -100,7 +100,6 @@ export interface Profile {
     city: string
     country: L
     countryCode: string
-    coords: string
     timeZone: string
   }
   status: {
@@ -108,8 +107,6 @@ export interface Profile {
     seeking: L
     duration: L
     from: YearMonth
-    /** Approximate end of the internship window, used by the chronology. */
-    until: YearMonth
   }
   intro: { lede: L; body: L[] }
   contact: {

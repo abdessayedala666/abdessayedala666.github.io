@@ -73,9 +73,9 @@ function Entry({ exp, figs }: { exp: Exp; figs: { results: number; pipeline: num
 
 const figuresIn = (e: Exp) => (e.results ? 1 : 0) + (e.pipeline ? 1 : 0)
 
-/** Figure numbers continue from Fig. 1 (the chronology), entry by entry. */
+/** Figures are numbered from 1, entry by entry. */
 const firstFigure = profile.experience.map(
-  (_, i) => 2 + profile.experience.slice(0, i).reduce((n, e) => n + figuresIn(e), 0),
+  (_, i) => 1 + profile.experience.slice(0, i).reduce((n, e) => n + figuresIn(e), 0),
 )
 
 /** How many figures the experience section uses — projects continue the numbering. */

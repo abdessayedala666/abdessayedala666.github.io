@@ -2,7 +2,7 @@
  * Production build:
  *   1. client bundle            → dist/
  *   2. server bundle (SSR)      → dist-ssr/   (temporary)
- *   3. prerender every page     → dist/index.html, dist/fr/index.html, dist/404.html
+ *   3. prerender every page     → dist/index.html, dist/en/index.html, dist/404.html
  *
  * Environment (all optional):
  *   BASE_PATH  "/" or "/<repo>/"                 — set by the GitHub Pages workflow

@@ -1,6 +1,6 @@
 import type { L } from './types'
 
-export type SectionId = 'overview' | 'experience' | 'projects' | 'toolkit' | 'education' | 'contact'
+export type SectionId = 'education' | 'experience' | 'projects' | 'toolkit' | 'contact'
 
 export interface SectionMeta {
   id: SectionId
@@ -12,18 +12,18 @@ export interface SectionMeta {
 
 export const sections: SectionMeta[] = [
   {
-    id: 'overview',
-    number: '00',
-    kicker: { en: 'Overview', fr: 'Vue d’ensemble' },
-    title: { en: 'Chronology', fr: 'Chronologie' },
+    id: 'education',
+    number: '01',
+    kicker: { en: 'Records', fr: 'Parcours' },
+    title: { en: 'Education & credentials', fr: 'Formation & certifications' },
     description: {
-      en: 'Studies and work at a glance, 2021 to 2027.',
-      fr: 'Études et expériences en un coup d’œil, de 2021 à 2027.',
+      en: 'Engineering studies between France and Tunisia.',
+      fr: 'Études d’ingénieur entre la France et la Tunisie.',
     },
   },
   {
     id: 'experience',
-    number: '01',
+    number: '02',
     kicker: { en: 'Log', fr: 'Journal' },
     title: { en: 'Experience', fr: 'Expérience' },
     description: {
@@ -33,7 +33,7 @@ export const sections: SectionMeta[] = [
   },
   {
     id: 'projects',
-    number: '02',
+    number: '03',
     kicker: { en: 'Case studies', fr: 'Études de cas' },
     title: { en: 'Selected projects', fr: 'Projets choisis' },
     description: {
@@ -43,22 +43,12 @@ export const sections: SectionMeta[] = [
   },
   {
     id: 'toolkit',
-    number: '03',
+    number: '04',
     kicker: { en: 'Index', fr: 'Index' },
     title: { en: 'Toolkit', fr: 'Boîte à outils' },
     description: {
       en: 'Tools grouped by domain, cross-referenced to the entries where they were used.',
       fr: 'Outils regroupés par domaine, avec renvoi vers les entrées où ils ont été utilisés.',
-    },
-  },
-  {
-    id: 'education',
-    number: '04',
-    kicker: { en: 'Records', fr: 'Parcours' },
-    title: { en: 'Education & credentials', fr: 'Formation & certifications' },
-    description: {
-      en: 'Engineering studies between France and Tunisia.',
-      fr: 'Études d’ingénieur entre la France et la Tunisie.',
     },
   },
   {
@@ -87,8 +77,7 @@ export const ui = {
   },
   skip: { en: 'Skip to content', fr: 'Aller au contenu' },
   portfolio: { en: 'Logbook', fr: 'Carnet' },
-  index: { en: 'Index', fr: 'Sommaire' },
-  contents: { en: 'Contents', fr: 'Sommaire' },
+  intro: { en: 'Introduction', fr: 'Introduction' },
   language: { en: 'Language', fr: 'Langue' },
   theme: {
     toDark: { en: 'Dark', fr: 'Sombre' },
@@ -121,22 +110,6 @@ export const ui = {
   key: { en: 'Key', fr: 'Légende' },
   fig: { en: 'Fig.', fr: 'Fig.' },
   scrollHint: { en: 'Scroll sideways to see the whole figure', fr: 'Faites défiler horizontalement' },
-  timeline: {
-    caption: {
-      en: 'Chronology of studies and work. Bars cover each period; the vertical line marks today.',
-      fr: 'Chronologie des études et expériences. Chaque barre couvre une période ; la ligne verticale marque aujourd’hui.',
-    },
-    groups: {
-      education: { en: 'Education', fr: 'Formation' },
-      work: { en: 'Work', fr: 'Expérience' },
-      next: { en: 'Next', fr: 'À venir' },
-    },
-    today: { en: 'today', fr: 'auj.' },
-    done: { en: 'Completed', fr: 'Réalisé' },
-    planned: { en: 'Scheduled', fr: 'Prévu' },
-    open: { en: 'Open position sought', fr: 'Poste recherché' },
-    pfeNote: { en: '6 months · open', fr: '6 mois · ouvert' },
-  },
   results: {
     caption: {
       en: 'Reported results, indexed to the original value (before = 100).',
@@ -176,22 +149,12 @@ export const ui = {
     copiedLabel: { en: 'Email address copied', fr: 'Adresse e-mail copiée' },
     opensNew: { en: 'opens in a new tab', fr: 'nouvel onglet' },
   },
-  colophon: {
-    title: { en: 'Colophon', fr: 'Colophon' },
-    text: {
-      en: 'Set in Newsreader and IBM Plex Mono. Written in React and TypeScript, prerendered to static HTML with Vite and deployed to GitHub Pages by GitHub Actions. No trackers, no cookies.',
-      fr: 'Composé en Newsreader et IBM Plex Mono. Écrit en React et TypeScript, prérendu en HTML statique avec Vite et déployé sur GitHub Pages par GitHub Actions. Ni traceurs, ni cookies.',
-    },
-    build: { en: 'Build', fr: 'Build' },
-    top: { en: 'Back to top', fr: 'Haut de page' },
-    end: { en: 'End of log', fr: 'Fin du journal' },
-  },
   notFound: {
     title: { en: 'No such entry.', fr: 'Aucune entrée à cette adresse.' },
     text: {
       en: 'The page you asked for is not in this log. It may have moved, or never existed.',
       fr: 'La page demandée ne figure pas dans ce journal. Elle a peut-être été déplacée, ou n’a jamais existé.',
     },
-    back: { en: 'Return to the index', fr: 'Retour au sommaire' },
+    back: { en: 'Back to the home page', fr: 'Retour à l’accueil' },
   },
 } satisfies Record<string, unknown>

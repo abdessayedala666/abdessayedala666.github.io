@@ -18,7 +18,6 @@ export const profile: Profile = {
     city: 'Nantes',
     country: { en: 'France', fr: 'France' },
     countryCode: 'FR',
-    coords: '47.22° N, 1.55° W',
     timeZone: 'Europe/Paris',
   },
   status: {
@@ -29,22 +28,25 @@ export const profile: Profile = {
     },
     duration: { en: '6 months', fr: '6 mois' },
     from: '2027-04',
-    until: '2027-09',
   },
 
   intro: {
     lede: {
-      en: 'Engineering student focused on DevOps and cloud — software engineering at IMT Atlantique, telecommunications at SUP’COM.',
-      fr: 'Élève-ingénieur orienté DevOps et cloud — génie logiciel à IMT Atlantique, télécommunications à SUP’COM.',
+      en: 'I automate the path from code to production: containers, CI/CD pipelines, infrastructure as code, cloud and observability.',
+      fr: 'J’automatise le chemin qui va du code à la production : conteneurs, pipelines CI/CD, infrastructure as code, cloud et observabilité.',
     },
     body: [
       {
-        en: 'I work on the path from code to production: containers, CI/CD pipelines, infrastructure as code and observability. Most recently, at Orange Innov, I optimised and industrialised AI inference services — 86 % lower latency, 225 % more throughput — and set up the GitLab CI/CD chain that builds, tests and publishes them.',
-        fr: 'Je travaille sur le chemin qui va du code à la production : conteneurs, chaînes CI/CD, infrastructure as code et observabilité. Dernièrement, chez Orange Innov, j’ai optimisé et industrialisé des services d’inférence IA — latence réduite de 86 %, débit augmenté de 225 % — et mis en place la chaîne GitLab CI/CD qui les construit, les teste et les publie.',
+        en: 'At Orange Innov I industrialised AI inference services: Docker containers, Debian packaging and a GitLab CI/CD chain — lint, tests, build, compliance, publish — validated end to end on 2 simulated robots running on VMs. The Triton/TensorRT and Nginx architecture I designed, monitored with Prometheus and Grafana, cut latency by 86 %.',
+        fr: 'Chez Orange Innov, j’ai industrialisé des services d’inférence IA : conteneurisation Docker, packaging Debian et chaîne GitLab CI/CD — lint, tests, build, conformité, publication — validée de bout en bout sur 2 robots simulés en VMs. L’architecture Triton/TensorRT et Nginx que j’ai conçue, supervisée par Prometheus et Grafana, a réduit la latence de 86 %.',
       },
       {
-        en: 'I am looking for a six-month end-of-studies internship (PFE) starting April 2027.',
-        fr: 'Je recherche un stage de fin d’études (PFE) de six mois à partir d’avril 2027.',
+        en: 'In personal projects I automated the deployment of a three-VM Kubernetes cluster with Ansible, set up a self-hosted Gitea CI/CD on Docker-in-Docker, and provisioned AWS infrastructure with Terraform to deploy a containerised application to EC2 and ECS.',
+        fr: 'Sur mes projets personnels, j’ai automatisé avec Ansible le déploiement d’un cluster Kubernetes sur 3 VMs, mis en place une CI/CD Gitea auto-hébergée en Docker-in-Docker, et provisionné avec Terraform une infrastructure AWS pour déployer une application conteneurisée sur EC2 et ECS.',
+      },
+      {
+        en: 'I am looking for a six-month DevOps & Cloud end-of-studies internship (PFE) starting April 2027.',
+        fr: 'Je recherche un stage de fin d’études (PFE) de six mois en DevOps & Cloud, à partir d’avril 2027.',
       },
     ],
   },

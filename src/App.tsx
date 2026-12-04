@@ -1,16 +1,12 @@
 import type { Lang } from './content/types'
 import { ui } from './content/ui'
-import { Colophon } from './components/Colophon'
 import { Contact } from './components/Contact'
-import { Contents } from './components/Contents'
 import { Education } from './components/Education'
 import { Experience } from './components/Experience'
 import { Masthead } from './components/Masthead'
 import { NotFound } from './components/NotFound'
 import { Projects } from './components/Projects'
 import { RunningHead } from './components/RunningHead'
-import { Section } from './components/Section'
-import { Timeline } from './components/Timeline'
 import { Toolkit } from './components/Toolkit'
 import { LangProvider, useT } from './lib/i18n'
 import { useReveal } from './lib/reveal'
@@ -35,16 +31,11 @@ function Home() {
       <RunningHead />
       <main className="page" id="content" tabIndex={-1}>
         <Masthead />
-        <Contents />
-        <Section id="overview" meta="2021–2027">
-          <Timeline />
-        </Section>
+        <Education />
         <Experience />
         <Projects />
         <Toolkit />
-        <Education />
         <Contact />
-        <Colophon />
       </main>
     </>
   )

@@ -139,3 +139,12 @@
     display: none;
   }
 }
+
+.masthead__cv {
+  margin-top: 1.75rem;
+}
+
+.masthead__cv .file-link {
+  display: inline-flex;
+  padding-right: 1.4rem;
+}

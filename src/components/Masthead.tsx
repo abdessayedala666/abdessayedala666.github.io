@@ -1,6 +1,8 @@
 import { profile } from '../content/profile'
 import { ui } from '../content/ui'
-import { useT } from '../lib/i18n'
+import { useLang, useT } from '../lib/i18n'
+import { formatBytes } from '../lib/format'
+import { Icon } from './Icon'
 import { useMounted, useNow } from '../lib/hooks'
 import { buildDate } from '../lib/dates'
 import './Masthead.css'
@@ -34,7 +36,10 @@ function LocalTime({ timeZone }: { timeZone: string }) {
 
 export function Masthead() {
   const t = useT()
+  const lang = useLang()
   const { status, location } = profile
+  const cv = __BUILD__.cv
+  const base = import.meta.env.BASE_URL
   const schools = profile.education.filter((e) => e.end >= __BUILD__.updated.slice(0, 7))
 
   return (
@@ -75,6 +80,21 @@ export function Masthead() {
           {profile.intro.body.map((p, i) => (
             <p key={i}>{t(p)}</p>
           ))}
+          {cv && (
+            <p className="masthead__cv">
+              <a className="file-link" href={`${base}${cv.file}`} download>
+                <span className="file-link__icon">
+                  <Icon name="arrow-down" />
+                </span>
+                <span>
+                  <span className="file-link__title">{t(ui.contact.cvLabel)}</span>
+                  <span className="file-link__meta">
+                    {t(ui.contact.cvLang)} · {formatBytes(cv.bytes, lang)}
+                  </span>
+                </span>
+              </a>
+            </p>
+          )}
         </div>
 
         <dl className="a facts meta">
@@ -82,7 +102,6 @@ export function Masthead() {
             <dt>{t(ui.based)}</dt>
             <dd>
               {location.city}, {t(location.country)}
-              <span className="muted mono small">{location.coords}</span>
             </dd>
           </div>
           <div>

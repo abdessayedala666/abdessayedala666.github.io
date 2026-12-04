@@ -39,7 +39,7 @@ export function RunningHead({ showSection = true }: { showSection?: boolean }) {
                   <span className="running-head__title">{t(section.title)}</span>
                 </>
               ) : (
-                <span className="running-head__title">{t(ui.index)}</span>
+                <span className="running-head__title">{t(ui.intro)}</span>
               )}
             </span>
           </p>
